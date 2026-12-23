@@ -34,6 +34,9 @@ includes `x == 0 == y` but also admits a tolerance `ztol`.
 
 Note that if `x = ztol` and `y = -ztol`, then `|x-y| = 2*ztol` and still
 `_isapprox` returns `true`.
+
+Integer numbers (and arrays of integer numbers) are compared exactly, i.e.,
+the tolerances are ignored.
 """
 function _isapprox(x::N, y::N;
                    rtol::Real=_rtol(N),
@@ -44,6 +47,11 @@ function _isapprox(x::N, y::N;
     else
         return isapprox(x, y; rtol=rtol, atol=atol)
     end
+end
+
+# integer numbers: exact comparison (avoids the tolerance lookup)
+function _isapprox(x::N, y::N; kwargs...) where {N<:Integer}
+    return x == y
 end
 
 # different numeric types with promotion
@@ -67,6 +75,11 @@ function _isapprox(A::AbstractArray{N}, B::AbstractArray{N};
     return true
 end
 
+# integer arrays: exact comparison
+function _isapprox(A::AbstractArray{N}, B::AbstractArray{N}; kwargs...) where {N<:Integer}
+    return A == B
+end
+
 # sparse numeric vectors
 function _isapprox(x::SparseVector{N}, y::SparseVector{N};
                    rtol::Real=_rtol(N),
@@ -78,6 +91,11 @@ function _isapprox(x::SparseVector{N}, y::SparseVector{N};
         return false
     end
     return _isapprox(x.nzval, y.nzval; rtol=rtol, ztol=ztol, atol=atol)
+end
+
+# sparse integer vectors: exact comparison (disambiguation)
+function _isapprox(x::SparseVector{N}, y::SparseVector{N}; kwargs...) where {N<:Integer}
+    return x == y
 end
 
 # numeric arrays with different numeric types with promotion
