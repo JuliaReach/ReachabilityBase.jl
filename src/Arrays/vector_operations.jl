@@ -300,7 +300,8 @@ end
 end
 
 """
-    distance(x::AbstractVector{N}, y::AbstractVector{N}; [p]::Real=N(2)) where {N}
+    distance(x::AbstractVector, y::AbstractVector;
+             [p]::Real=promote_type(eltype(x), eltype(y))(2))
 
 Compute the distance between two vectors with respect to the given `p`-norm,
 computed as
@@ -313,14 +314,16 @@ computed as
 
 - `x` -- vector
 - `y` -- vector
-- `p` -- (optional, default: `2.0`) the `p`-norm used; `p = 2.0` corresponds to
-         the usual Euclidean norm
+- `p` -- (optional, default: `2`, converted to the promoted element type of `x`
+         and `y`) the `p`-norm used; `p = 2` corresponds to the usual Euclidean
+         norm
 
 ### Output
 
 A scalar representing ``‖ x - y ‖_p``.
 """
-function distance(x::AbstractVector{N}, y::AbstractVector{N}; p::Real=N(2)) where {N}
+function distance(x::AbstractVector, y::AbstractVector;
+                  p::Real=promote_type(eltype(x), eltype(y))(2))
     return norm(x - y, p)
 end
 
