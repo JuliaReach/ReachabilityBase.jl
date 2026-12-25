@@ -15,4 +15,5 @@ CurrentModule = ReachabilityBase.Iteration
 Iteration
 StrictlyIncreasingIndices
 NondecreasingIndices
+IndexIterator
 ```

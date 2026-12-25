@@ -46,6 +46,9 @@ end
     @testset "CartesianIterator" begin
         include("Iteration/CartesianIterator.jl")
     end
+    @testset "IndexIterator" begin
+        include("Iteration/IndexIterator.jl")
+    end
 end
 @testset "Timing" begin
     include("Timing/timing.jl")
